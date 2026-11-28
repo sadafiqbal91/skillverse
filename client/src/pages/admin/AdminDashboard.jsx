@@ -24,7 +24,7 @@ export default function AdminDashboard() {
   if (!d) return <Loading />;
 
   const maxWeak = Math.max(1, ...d.topWeakTopics.map((t) => t.students));
-  const { newWeakTopicCases: newCases, resolved } = d.thisWeek;
+  const { newWeakTopicCases: newCases, resolved, recoveredList = [] } = d.thisWeek;
 
   return (
     <div className="space-y-6 stagger">
@@ -55,6 +55,16 @@ export default function AdminDashboard() {
               <p className="text-xs text-gray-400">students recovered 🎉</p>
             </div>
           </div>
+          {recoveredList.length > 0 && (
+            <ul className="mt-3 space-y-1.5">
+              {recoveredList.map((r, i) => (
+                <li key={i} className="flex items-center justify-between gap-2 rounded-lg bg-emerald-500/5 px-3 py-1.5 text-xs">
+                  <span className="font-medium text-emerald-200">🎉 {r.name}</span>
+                  <span className="truncate text-gray-400">{r.topic}{r.course ? ` · ${r.course}` : ""}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-3 text-xs text-gray-500">Weak students are caught in the same week, not after the exam.</p>
         </Card>
 

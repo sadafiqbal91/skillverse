@@ -97,6 +97,13 @@ const adminDashboard = async (req, res) => {
       Intervention.countDocuments({ organizationId, resolvedAt: { $gte: weekAgo } }),
     ]);
 
+    // 🎉 Is hafte kaun recover hua (naam ke saath)
+    const recoveredDocs = await Intervention.find({ organizationId, resolvedAt: { $gte: weekAgo } })
+      .populate("studentId", "name").populate("courseId", "title")
+      .select("studentId courseId topic resolvedAt").sort("-resolvedAt").limit(10);
+    const recoveredList = recoveredDocs.filter((r) => r.studentId)
+      .map((r) => ({ name: r.studentId.name, topic: r.topic, course: r.courseId?.title }));
+
     const topWeak = await Intervention.aggregate([
       { $match: { organizationId: orgId, level: { $in: ACTIVE } } },
       { $group: { _id: "$topic", students: { $sum: 1 } } },
@@ -149,7 +156,7 @@ const adminDashboard = async (req, res) => {
     res.json({
       institute: org.name, type: org.type,
       counts: { students, instructors, parents, publishedCourses },
-      thisWeek: { newWeakTopicCases: newCases, resolved },
+      thisWeek: { newWeakTopicCases: newCases, resolved, recoveredList },
       topWeakTopics: topWeak.map((t) => ({ topic: t._id, students: t.students })),
       teachers: teacherStats,
       courses: courseStats,
