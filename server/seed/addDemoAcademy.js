@@ -334,6 +334,15 @@ const takeRetest = async (org, student, course, topic, pass) => {
     await takeQuiz(org, maths.quiz, fatima, { Fractions: 3, Decimals: 3 }, 12);        // 🔮 scores dropping: 100 → 83 → 67
     await takeQuiz(org, maths.quiz, fatima, { Fractions: 3, Decimals: 2 }, 8);
     await takeQuiz(org, maths.quiz, fatima, { Fractions: 2, Decimals: 2 }, 2);
+    // ➕ Re-test ke liye naye Fractions sawal (purane 3 Ali dekh chuka hai), taa ke re-test 2 aur 3 chal sakein
+    await Question.insertMany(Q("Fractions", [
+      ["Which fraction means half?", ["1/2", "1/3", "2/1"], 0],
+      ["A pizza has 4 slices. You eat 1. What part did you eat?", ["1/4", "4/1", "1/2"], 0],
+      ["Which is bigger: 1/2 or 1/4?", ["1/2", "1/4", "They are equal"], 0],
+      ["What is 1/3 + 1/3?", ["2/3", "2/6", "1/9"], 0],
+      ["In 3/5, the bottom number 5 is called the...", ["Denominator", "Numerator", "Whole"], 0],
+      ["Which fraction is equal to 2/4?", ["1/2", "1/4", "2/2"], 0],
+    ]).map((q) => ({ ...q, organizationId: org._id, quizId: maths.quiz._id })));
     await takeQuiz(org, computer.quiz, fatima, { HTML: 3 }, 1);
     await takeQuiz(org, urdu.quiz, sara, { "حروفِ تہجی": 3, "اسم": 3 }, 2);         // 📖 Urdu
     await takeQuiz(org, urdu.quiz, ali, { "حروفِ تہجی": 3, "اسم": 2 }, 1);
