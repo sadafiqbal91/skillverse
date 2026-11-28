@@ -50,7 +50,7 @@ export default function StudentDashboard() {
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Welcome back, {firstName} 👋</h1>
             <p className="text-gray-300/80 mt-1">
               {weakTopics.length
-                ? `${weakTopics.length} topic${weakTopics.length > 1 ? "s need" : " needs"} a little practice. A quick re-test can fix that.`
+                ? `${weakTopics.join(", ")} ${weakTopics.length > 1 ? "need" : "needs"} a little practice. A quick re-test can fix that.`
                 : "You're doing great across all topics. Keep the streak going!"}
             </p>
           </div>
